@@ -22,6 +22,7 @@ npm install make-plural
 ```js
 import * as Plurals from 'make-plural/plurals' // or just 'make-plural'
 import * as Cardinals from 'make-plural/cardinals'
+import * as ExactMatches from 'make-plural/exactMatches'
 import * as Examples from 'make-plural/examples'
 import * as Ordinals from 'make-plural/ordinals'
 import * as Categories from 'make-plural/pluralCategories'
@@ -44,6 +45,12 @@ Each of the endpoints is available as ES modules only.
   but contains for each language an array of the pluralization categories
   the cardinal and ordinal rules that that language's pluralization function may output.
 - `Examples` provide sample numeric values for each language's categories.
+- `ExactMatches` list the values among 0, 1 and 2 that make a category redundant:
+  a message with an exact match for each of them does not need the category.
+
+In `ExactMatches`, `integer` applies if the value is known to be an integer, and `number` to any non-negative number.
+Either is left out if 0, 1 and 2 do not cover the category.
+Ordinals only have `integer`.
 
 The object keys are named using the corresponding 2-3 character [language code].
 Due to JavaScript identifier restrictions, there is one exception:
@@ -94,6 +101,16 @@ import * as Categories from 'make-plural/pluralCategories'
 // ...
 //   zh: { cardinal: [ 'other' ], ordinal: [ 'other' ] },
 //   zu: { cardinal: [ 'one', 'other' ], ordinal: [ 'other' ] } }
+
+import * as ExactMatches from 'make-plural/exactMatches'
+
+ExactMatches.fr.cardinal
+// { one: { integer: [ 0, 1 ] } }
+// 0 and 1 cover 'one' for integers, but not for all numbers, as 0.5 is also 'one'
+
+ExactMatches.cs.cardinal
+// { one: { integer: [ 1 ], number: [ 1 ] }, many: { integer: [] } }
+// No integer is 'many'
 
 import { en as rangeEn, ro as rangeRo } from 'make-plural/ranges'
 

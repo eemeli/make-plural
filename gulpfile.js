@@ -22,6 +22,7 @@ async function plurals(cb) {
     ordinals: ['plurals', '--no-cardinals'],
     plurals: ['plurals'],
     pluralCategories: ['categories'],
+    exactMatches: ['exact-matches'],
     examples: ['examples'],
     ranges: ['ranges', '--max-repeat=3']
   })) {

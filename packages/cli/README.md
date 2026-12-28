@@ -35,9 +35,11 @@ make-plural --locale en ordinal 2 # two
 ```
 make-plural plurals [locale...]
 make-plural categories [locale...]
+make-plural exact-matches [locale...]
 
 make-plural plurals en fi > plurals.js
 make-plural categories en fi > categories.js
+make-plural exact-matches en fi > exactMatches.js
 ```
 
 ```js
@@ -64,4 +66,10 @@ const z = "zero", o = "one", t = "two", f = "few", m = "many", x = "other";
 
 export const en = {cardinal:[o,x],ordinal:[o,t,f,x]};
 export const fi = {cardinal:[o,x],ordinal:[x]};
+```
+
+```js
+// exactMatches.js
+export const en = {"cardinal":{"one":{"integer":[1],"number":[1]}},"ordinal":{}};
+export const fi = {"cardinal":{"one":{"integer":[1],"number":[1]}},"ordinal":{}};
 ```
