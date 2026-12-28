@@ -22,6 +22,7 @@
   },
   "files": [
     "cardinals.*",
+    "exactMatches.*",
     "examples.*",
     "ordinals.*",
     "plurals.*",
@@ -33,6 +34,7 @@
   "exports": {
     ".": "./plurals.js",
     "./cardinals": "./cardinals.js",
+    "./exactMatches": "./exactMatches.js",
     "./examples": "./examples.js",
     "./examples.json": "./examples.json",
     "./ordinals": "./ordinals.js",

@@ -3,6 +3,7 @@
 import yargs from 'yargs'
 import getCompiler from './get-compiler.js'
 import printCategoriesModule from './print-categories.js'
+import printExactMatchesModule from './print-exact-matches.js'
 import printExamplesModule from './print-examples.js'
 import printPluralsModule from './print-plurals.js'
 import printRangesModule from './print-ranges.js'
@@ -50,7 +51,7 @@ const moduleCommandBuilder = yargs =>
         type: 'boolean'
       },
       json: {
-        desc: 'Output a JSON file (only valid for examples)',
+        desc: 'Output a JSON file (only valid for examples & exact-matches)',
         type: 'boolean'
       },
       'max-repeat': {
@@ -103,6 +104,14 @@ yargs
     builder: moduleCommandBuilder,
     handler(args) {
       process.stdout.write(printExamplesModule(args))
+    }
+  })
+  .command({
+    command: 'exact-matches [locale...]',
+    desc: 'Print the exact values that cover whole plural categories as the source of a JS module',
+    builder: moduleCommandBuilder,
+    handler(args) {
+      process.stdout.write(printExactMatchesModule(args))
     }
   })
   .help()

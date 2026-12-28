@@ -48,6 +48,19 @@ The function has an overloaded `toString(name)` method that may be used to gener
 If the compiler's `cardinals` and `ordinals` options are both true, the returned function takes a second parameter `ord`.
 Then, if `ord` is true, the function will return the ordinal rather than cardinal category applicable to `n` in locale `lc`.
 
+### `Compiler#exactMatches`
+
+Filled by `compile()`, with `cardinal` and `ordinal` objects that map plural categories to the values among 0, 1 and 2 that make them redundant.
+For each category, `integer` is set if the values cover all of its integers, and `number` if they cover all of its non-negative numbers.
+Ordinals only have `integer`.
+
+```js
+const frc = new Compiler('fr')
+frc.compile()
+frc.exactMatches.cardinal
+// { one: { integer: [ 0, 1 ] } }
+```
+
 ### `Compiler#test()`
 
 Available after `compile()` has been called, `test()` verifies that all of the sample values included in the rules' samples are correctly categorised by teh compiled function.

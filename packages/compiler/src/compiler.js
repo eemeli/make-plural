@@ -1,3 +1,4 @@
+import { getExactMatches } from './exact-matches.js'
 import { Parser } from './parser.js'
 import { testCat } from './tests.js'
 
@@ -46,6 +47,7 @@ export class Compiler {
       throw new Error('At least one type of plural is required')
     this.lc = lc
     this.categories = { cardinal: [], ordinal: [] }
+    this.exactMatches = { cardinal: {}, ordinal: {} }
     this.examples = { cardinal: {}, ordinal: {} }
     this.parser = new Parser()
     this.types = { cardinals, ordinals }
@@ -88,6 +90,8 @@ export class Compiler {
       const cat = r.replace('pluralRule-count-', '')
       if (cond) cases.push([this.parser.parse(cond), cat])
       this.examples[type][cat] = Compiler.parseExamples(examples)
+      const exactMatches = getExactMatches(type, rules[r])
+      if (exactMatches) this.exactMatches[type][cat] = exactMatches
     }
     this.categories[type] = cases.map(c => c[1]).concat('other')
     if (cases.length === 1) {
